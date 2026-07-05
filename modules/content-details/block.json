@@ -1,0 +1,26 @@
+{
+    "name": "acf/content-details-block",
+    "title": "Content Details",
+    "description": "Single content post detail page.",
+    "style": [ "file:./style.css" ],
+    "editorStyle": [
+        "file:./style.css",
+        "admin-foundation"
+    ],
+    "category": "formatting",
+    "icon": "text-page",
+    "keywords": ["content", "details", "post", "blog"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": ["wide", "full"],
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "anchor": true,
+        "color": false,
+        "spacing": false,
+        "border": false
+    }
+}

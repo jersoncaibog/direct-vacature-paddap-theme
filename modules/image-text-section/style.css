@@ -1,0 +1,170 @@
+/* Image Text Section */
+
+/* ACF text_side_width override — desktop only so it never breaks the mobile w-full. */
+@media (min-width: 1024px) {
+    .its-text-side[style*="--its-text-w"] { width: var(--its-text-w); }
+}
+
+/* ── Stacked images ───────────────────────────────────────────────── */
+
+.its-images {
+    position: relative;
+    width: 483px;
+    height: 677px;
+}
+
+.its-images__main {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: 411px;
+    height: 677px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+}
+
+.its-images__main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(321.68deg, rgba(245, 243, 239, 0) 62.52%, #F5F3EF 99.95%);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.its-images__secondary {
+    position: absolute;
+    right: 0;
+    top: 48px;
+    z-index: 1;
+    width: 72px;
+    height: 582px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0 5px 5px 0;
+    opacity: 0.5;
+}
+
+.its-images__secondary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0 5px 5px 0;
+    pointer-events: none;
+}
+
+/* ── Single image variant ────────────────────────────────────────── */
+
+.its--single-image {
+    align-items: center;
+}
+
+.its--single-image .its-text-side {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.its-images--single {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .its-images--single {
+        width: 40%;
+    }
+}
+
+.its-images__single-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+    box-shadow: 12px 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.its-images__single-img--no-shadow {
+    box-shadow: none;
+}
+
+/* ── Label ───────────────────────────────────────────────────────── */
+
+.its-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 19.2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gray) !important;
+}
+
+/* ── Heading + underline ─────────────────────────────────────────── */
+
+.its-heading {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 38px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+    .its-heading {
+        font-size: 74px;
+        line-height: 58px;
+    }
+}
+
+.its-underline {
+    height: 6px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ── Body ────────────────────────────────────────────────────────── */
+
+.its-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 31.5px;
+    letter-spacing: 0;
+    color: var(--color-dark);
+    margin-top: 48px;
+}
+
+/* ── Button group ────────────────────────────────────────────────── */
+
+.its-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+/* ── 2nd CTA — muted outline ─────────────────────────────────────── */
+
+.its-btn-secondary {
+    background: transparent;
+    border-color: var(--color-gray);
+    color: var(--color-gray);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.its-btn-secondary:hover {
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-dark);
+}

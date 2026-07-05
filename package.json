@@ -1,0 +1,15 @@
+{
+  "name": "paddap-modules-wp-theme",
+  "version": "1.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+"new-block": "node scripts/new-block.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.0.0"
+  }
+}

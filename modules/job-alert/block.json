@@ -1,0 +1,18 @@
+{
+    "name": "acf/job-alert",
+    "title": "Job Alert",
+    "description": "Custom job alert signup with background image. Content (heading, subheading, image, submit label) is managed in Site Settings → Job Alert Section.",
+    "category": "formatting",
+    "icon": "bell",
+    "style": ["file:./style.css"],
+    "script": ["file:./script.js"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": "full",
+        "blockVersion": 3
+    },
+    "supports": {
+        "anchor": true
+    }
+}

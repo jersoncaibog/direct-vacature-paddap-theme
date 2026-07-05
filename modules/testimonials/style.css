@@ -1,0 +1,79 @@
+/* ── Card shell ───────────────────────────────────────────────────── */
+
+.testi-card {
+    background: var(--color-forest);
+    border-radius: 5px;
+    padding: 36px;
+    height: 514px;
+    transition: box-shadow 0.15s ease;
+}
+
+.testi-card:hover {
+    box-shadow: 12px 24px 48px var(--color-black);
+}
+
+.testi-card__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* ── Top: line + quote ────────────────────────────────────────────── */
+
+.testi-card__line {
+    height: 3px;
+    width: 100%;
+    background: var(--color-white);
+    transition: background 0.15s ease, height 0.15s ease;
+}
+
+.testi-card:hover .testi-card__line {
+    background: var(--color-green);
+    height: 6px;
+}
+
+.testi-card__quote {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 39px;
+    color: var(--color-white);
+}
+
+/* ── Bottom: author ───────────────────────────────────────────────── */
+
+.testi-card__author {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+}
+
+.testi-card__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.testi-card__avatar--placeholder {
+    background: var(--color-gray);
+}
+
+.testi-card__name {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 32px;
+    color: var(--color-muted);
+}
+
+.testi-card__role {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-muted);
+}

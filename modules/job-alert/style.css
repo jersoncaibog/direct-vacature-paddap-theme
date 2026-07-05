@@ -1,0 +1,137 @@
+/* ── Section ─────────────────────────────────────────────────────── */
+
+.ja2-section {
+    height: 1024px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ── 1060px centered container ───────────────────────────────────── */
+
+.ja2-container {
+    width: 100%;
+    max-width: 1060px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ── Content wrapper ─────────────────────────────────────────────── */
+
+.ja2-content {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 519px;
+}
+
+/* ── Heading + underline ─────────────────────────────────────────── */
+
+.ja2-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 411px;
+}
+
+.ja2-heading {
+    font-size: 74px;
+    line-height: 58px;
+}
+
+.ja2-underline {
+    height: 6px;
+    width: 100%;
+}
+
+/* ── Subheading ──────────────────────────────────────────────────── */
+
+.ja2-sub {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 32px;
+    color: #ffffff;
+}
+
+/* ── Form ────────────────────────────────────────────────────────── */
+
+.ja2-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.ja2-form__row {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Text inputs, selects and the submit button now use the shared
+   field components (.field, .field-select, .field--select, .field-submit)
+   defined in assets/css/components.css. */
+
+/* ── Honeypot (hidden from humans) ───────────────────────────────── */
+
+.ja2-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* ── Success & error states ──────────────────────────────────────── */
+
+.ja2-success {
+    padding: 24px;
+    background: color-mix(in srgb, var(--color-mist) 90%, transparent);
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--color-dark);
+}
+
+.ja2-error {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-error);
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────
+   The desktop layout uses fixed pixel widths (content 519px, header 411px)
+   and pushes the block to the right edge of a 1060px container. On phones
+   those widths overflow the viewport and the right-aligned block clips off
+   the left edge, so switch to a centred, full-width, padded layout with a
+   smaller heading. */
+@media (max-width: 1023px) {
+    .ja2-section {
+        height: auto;
+        padding-block: 80px;
+    }
+
+    .ja2-container {
+        justify-content: center;
+        padding-inline: 20px;
+    }
+
+    .ja2-content {
+        width: 100%;
+        gap: 32px;
+    }
+
+    .ja2-header {
+        width: 100%;
+    }
+
+    .ja2-heading {
+        font-size: 40px;
+        line-height: 38px;
+    }
+}

@@ -1,0 +1,8 @@
+/* Icon badge SVG — size and recolor the injected markup (can't add classes to
+   the generated <svg>). Badge carries text-green-dark, so currentColor renders
+   stroke icons in brand green. Assumes line/stroke icons. */
+.card-grid__icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}

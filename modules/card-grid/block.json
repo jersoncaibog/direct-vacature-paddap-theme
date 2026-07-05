@@ -1,0 +1,23 @@
+{
+    "name": "acf/card-grid",
+    "title": "Card Grid",
+    "description": "Grid of cards — icon badge, title, and description.",
+    "category": "formatting",
+    "icon": "grid-view",
+    "keywords": ["cards", "categories", "sectoren", "grid", "benefits"],
+    "style": ["file:./style.css"],
+    "editorStyle": ["file:./style.css", "admin-foundation"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": "full",
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "anchor": true,
+        "color": false,
+        "spacing": false,
+        "border": false
+    }
+}

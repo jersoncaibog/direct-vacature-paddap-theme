@@ -1,0 +1,47 @@
+/*
+ * Content Details
+ * ───────────────
+ * Structural styles (hero relative + bg, hero gradient overlay, body
+ * max-width) live as Tailwind utilities inline in template.php now.
+ *
+ * What stays here are rules that target WYSIWYG-generated markup inside
+ * .content-details__body — paragraphs, headings, lists, strong, links.
+ * We can't put classes on those elements (TinyMCE/WYSIWYG outputs them
+ * raw), so descendant CSS is the right tool.
+ */
+
+.content-details__body > p:not(:last-child) {
+    margin-bottom: 1.5rem;
+}
+
+.content-details__body p,
+.content-details__body li {
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--color-dark);
+    font-weight: var(--font-weight-medium);
+}
+
+.content-details__body h2,
+.content-details__body h3,
+.content-details__body h4 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.content-details__body ul,
+.content-details__body ol {
+    padding-left: 1.5rem;
+    margin-block: 1rem;
+}
+
+.content-details__body strong {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.content-details__body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}

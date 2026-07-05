@@ -1,0 +1,33 @@
+{
+    "name": "acf/footer",
+    "title": "Footer",
+    "description": "Site Footer",
+    "category": "formatting",
+    "icon": "align-full-width",
+    "style": ["file:./style.css"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": "full",
+        "blockVersion": 3
+    },
+    "supports": {
+        "anchor": true,
+        "color": {
+            "background": true,
+            "text": true,
+            "gradient": true
+        },
+        "spacing": {
+            "padding": true,
+            "margin": true,
+            "blockGap": true
+        },
+        "border": {
+            "color": true,
+            "radius": true,
+            "style": true,
+            "width": true
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "php.problems.excludeCode": ["PHP0417"],
+  "intelephense.diagnostics.undefinedFunctions": false,
+  "intelephense.stubs": [
+    "apache", "bcmath", "bz2", "calendar", "Core", "ctype", "curl", "date",
+    "dom", "exif", "fileinfo", "filter", "ftp", "gd", "gettext", "hash",
+    "iconv", "json", "libxml", "mbstring", "mysqli", "openssl", "pcre",
+    "PDO", "pdo_mysql", "Phar", "posix", "readline", "Reflection", "session",
+    "SimpleXML", "soap", "sockets", "sodium", "SPL", "sqlite3", "standard",
+    "tokenizer", "xml", "xmlreader", "xmlwriter", "xsl", "zip", "zlib",
+    "wordpress"
+  ]
+}

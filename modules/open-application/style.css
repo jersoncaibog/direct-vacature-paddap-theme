@@ -1,0 +1,64 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Open Application section — form styled to match contact-section block.
+   The section sets --oa-theme (var(--color-blue) by default, var(--color-green)
+   when configured) as an inline CSS variable; all theme-dependent colours
+   reference it.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* ── Columns ──────────────────────────────────────────────────────────────── */
+.open-application__content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Image wrapper — fixed 700×700 on desktop, responsive on mobile ───────── */
+.open-application__image-wrap {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    flex: 0 0 auto;
+}
+
+.open-application__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+@media (max-width: 1023px) {
+    .open-application__image-wrap {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-width: 500px;
+    }
+}
+
+/* ── Gravity Forms inputs — square corners, gray bg ──────────────────────── */
+.open-application .gfield input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.open-application .gfield textarea,
+.open-application .gfield select {
+    background-color: #D1D5DA4D;
+    border: none;
+    border-radius: 0;
+    outline: none;
+}
+
+/* ── Input focus ──────────────────────────────────────────────────────── */
+.open-application .gfield input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.open-application .gfield textarea:focus,
+.open-application .gfield select:focus {
+    box-shadow: 0 0 0 2px var(--oa-theme, var(--color-blue));
+    outline: none;
+}
+
+/* ── Submit button ────────────────────────────────────────────────────── */
+.open-application .gform_button {
+    background-color: var(--oa-theme, var(--color-blue));
+    border-color: var(--oa-theme, var(--color-blue));
+}

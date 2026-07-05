@@ -1,0 +1,254 @@
+/* Fixed header with auto-hide behaviour (see script.js):
+   - Scrolling down slides it out of view (.is-hidden).
+   - Scrolling up slides it back in.
+   The background is always cream; scrolling adds a shadow (.is-scrolled). */
+.header--absolute {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background-color: var(--color-cream);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s ease;
+}
+
+.header--absolute.is-hidden {
+    transform: translateY(-100%);
+}
+
+.header--absolute.is-scrolled {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ─── Wordmark ──────────────────────────────────────────────────────── */
+
+.site-identity {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--color-green-dark);
+}
+
+
+/* ─── Nav items ──────────────────────────────────────────────────── */
+
+.main-header-nav .menu-item > a {
+    position: relative;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-base);
+    padding-block: 10px;
+    color: color-mix(in srgb, var(--color-dark) 70%, transparent);
+    transition: color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-header-nav .menu-item > a:hover {
+    color: var(--header-theme, var(--color-green));
+}
+
+.main-header-nav .menu-item.current-menu-item > a,
+.main-header-nav .menu-item.current-menu-ancestor > a,
+.main-header-nav .menu-item.current-page-ancestor > a {
+    font-weight: var(--font-weight-bold);
+}
+
+.header-heart {
+    color: var(--color-forest);
+    transition: color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ─── Submenu ────────────────────────────────────────────────────── */
+
+.main-header-nav .menu-item-has-children {
+    position: relative;
+}
+
+.main-header-nav .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 200px;
+    list-style: none;
+    margin: 0;
+    padding-top: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 300;
+}
+
+.main-header-nav .sub-menu::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-white);
+    border-radius: var(--radius-sm);
+    z-index: -1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.main-header-nav .menu-item-has-children:hover .sub-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.main-header-nav .sub-menu .menu-item {
+    padding-inline: 10px;
+}
+
+/* Submenu always sits on a white panel — dark text, green on hover */
+.main-header-nav .sub-menu .menu-item > a {
+    display: block;
+    padding: 10px;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-dark);
+    white-space: nowrap;
+    transition: background 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-header-nav .sub-menu .menu-item:first-child > a { padding-top: 15px; }
+.main-header-nav .sub-menu .menu-item:last-child  > a { padding-bottom: 15px; }
+
+.main-header-nav .sub-menu .menu-item > a:hover,
+.main-header-nav .sub-menu .menu-item.current-menu-item > a {
+    color: var(--header-theme, var(--color-green));
+}
+
+.main-header-nav .sub-menu .menu-item > a::after {
+    display: none;
+}
+
+
+/* ─── Desktop nav layout ─────────────────────────────────────────── */
+
+/* On desktop, .header-nav is purely a mobile-toggle wrapper — it shouldn't
+   participate in the flex layout itself. `display: contents` promotes its
+   two children (nav items, actions) to be direct flex items of
+   .container__inner, alongside the logo, so `justify-between` spaces all
+   three groups evenly (logo | nav items | actions) instead of bunching
+   nav items and actions together as a single flex item. */
+.header-nav {
+    display: contents;
+}
+
+.header-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-primary);
+    padding: 4px;
+    line-height: 0;
+    transition: color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ─── Mobile nav ─────────────────────────────────────────────────── */
+
+@keyframes nav-slide-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1023px) {
+    .header-hamburger {
+        display: block;
+        position: relative;
+        z-index: 210;
+        color: var(--color-dark);
+    }
+
+    /* Logo needs position so z-index applies against the nav overlay. */
+    .site-identity {
+        position: relative;
+        z-index: 210;
+    }
+
+    .header-nav {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--color-white);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        padding-top: var(--header-height, 104px);
+        padding-bottom: 24px;
+        z-index: 1;
+        overflow-y: auto;
+        max-height: 100dvh;
+    }
+
+    .header-nav.nav-open {
+        display: flex;
+        animation: nav-slide-down 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .main-header-navbar {
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+
+    .main-header-nav .menu-item > a {
+        display: block;
+        padding: 12px 20px;
+    }
+
+    .main-header-nav .menu-item > a::after {
+        display: none;
+    }
+
+    /* Submenus always visible on mobile */
+    .main-header-nav .sub-menu {
+        position: static;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        padding-top: 0;
+        display: block;
+        background: var(--color-white);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .main-header-nav .sub-menu::before {
+        display: none;
+    }
+
+    .main-header-nav .sub-menu .menu-item > a {
+        padding: 10px 30px;
+    }
+
+    .main-header-nav .sub-menu .menu-item:first-child > a { padding-top: 12px; }
+    .main-header-nav .sub-menu .menu-item:last-child  > a { padding-bottom: 12px; }
+
+    .header-nav__actions {
+        padding: 16px 20px 0;
+        margin-top: 8px;
+    }
+}
+
+
+/* ─── CTA button active state ───────────────────────────────────────
+   The global `a { text-decoration: none !important; }` base-layer rule
+   beats a plain Tailwind .underline utility, so the active-page indicator
+   needs its own !important override here. */
+.header-cta.is-active {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}

@@ -1,0 +1,8 @@
+/* Accent word ("direct") in the hero heading — rendered in Playfair italic.
+   `font-size`/`line-height: inherit` defeat the global `span { font-size }`
+   reset in app.css (CSS-only exception per CLAUDE.md) so the word tracks the
+   heading's responsive size instead of dropping to the base text size. */
+.hero-search__accent {
+    font-size: inherit;
+    line-height: inherit;
+}

@@ -1,0 +1,17 @@
+{
+    "name": "acf/content-overview",
+    "title": "Content Overview",
+    "description": "4-column content card grid with CTA banner and load more.",
+    "style": ["file:./style.css"],
+    "script": ["file:./script.js"],
+    "category": "formatting",
+    "icon": "grid-view",
+    "keywords": ["content", "overview", "podcast", "blog", "grid"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": { "anchor": true, "color": false, "spacing": false, "border": false }
+}

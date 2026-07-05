@@ -1,0 +1,20 @@
+{
+    "name": "acf/related-content",
+    "title": "Related Content",
+    "description": "Shows content items from a chosen category.",
+    "category": "theme",
+    "icon": "welcome-write-blog",
+    "keywords": ["related", "content", "verhalen"],
+    "style": ["file:./style.css"],
+    "script": ["file:./script.js"],
+    "editorScript": ["file:./script.js"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "anchor": true
+    }
+}

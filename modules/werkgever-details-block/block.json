@@ -1,0 +1,22 @@
+{
+    "name": "acf/werkgever-details-block",
+    "title": "Werkgever Details",
+    "description": "Werkgever Details Section",
+    "style": ["file:./style.css"],
+    "category": "formatting",
+    "icon": "building",
+    "keywords": ["werkgever", "employer", "details"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": ["wide", "full"],
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "anchor": true,
+        "color": false,
+        "spacing": false,
+        "border": false
+    }
+}

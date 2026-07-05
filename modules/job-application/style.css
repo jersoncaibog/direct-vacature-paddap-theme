@@ -1,0 +1,80 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Job Application section — form styled to match contact-section block.
+   The section sets --ja-theme (e.g. var(--color-green) or var(--color-blue))
+   as an inline CSS variable; all theme-dependent colors reference it.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* ── Gravity Forms inputs — square corners, gray bg ─────────────────── */
+.job-application-section .gfield input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.job-application-section .gfield textarea,
+.job-application-section .gfield select {
+    background-color: #D1D5DA4D;
+    border: none;
+    border-radius: 0;
+    outline: none;
+}
+
+/* ── Input focus ──────────────────────────────────────────────────────── */
+.job-application-section .gfield input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.job-application-section .gfield textarea:focus,
+.job-application-section .gfield select:focus {
+    box-shadow: 0 0 0 2px var(--ja-theme, var(--color-green));
+    outline: none;
+}
+
+/* ── Submit button ────────────────────────────────────────────────────── */
+.job-application-section .gform_button {
+    background-color: var(--ja-theme, var(--color-green));
+    border-color: var(--ja-theme, var(--color-green));
+}
+
+/* ── Accordion inside job-application section ───────────────────────── */
+
+.job-application-section .accordion [data-accordion-item] {
+    border-radius: 0 !important;
+}
+
+/* ── CLOSED STATE ── */
+
+.job-application-section .accordion [data-accordion-trigger] {
+    background-color: var(--color-surface) !important;
+    border-radius: 0 !important;
+    transition: background-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Override text-primary on the button itself and every child span */
+.job-application-section .accordion [data-accordion-trigger],
+.job-application-section .accordion [data-accordion-trigger] span {
+    color: var(--ja-theme, var(--color-green)) !important;
+}
+
+/* Closed panel: same light-gray bg so ::before (bg-inherit) matches trigger */
+.job-application-section .accordion [data-accordion-panel] {
+    background-color: #D1D5DA4D !important;
+    border-radius: 0 !important;
+    transition: grid-template-rows 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── OPEN STATE ── */
+
+.job-application-section .accordion [data-accordion-trigger][aria-expanded="true"] {
+    background-color: var(--ja-theme, var(--color-green)) !important;
+}
+
+.job-application-section .accordion [data-accordion-trigger][aria-expanded="true"],
+.job-application-section .accordion [data-accordion-trigger][aria-expanded="true"] span {
+    color: white !important;
+}
+
+/* Open panel: theme bg so ::before (bg-inherit) matches open trigger */
+.job-application-section .accordion [data-accordion-trigger][aria-expanded="true"] + [data-accordion-panel] {
+    background-color: var(--ja-theme, var(--color-green)) !important;
+    color: white !important;
+}
+
+.job-application-section .accordion [data-accordion-trigger][aria-expanded="true"] + [data-accordion-panel] p {
+    color: white !important;
+}

@@ -1,0 +1,24 @@
+{
+    "name": "acf/highlights-stats-block",
+    "title": "Highlights & Stats",
+    "description": "Facts & Figures: four cards with big numbers and alternating accent colours. Content is managed in Site Settings → Content Details Page.",
+    "editorStyle": ["admin-foundation"],
+    "category": "formatting",
+    "icon": "chart-bar",
+    "keywords": ["highlights", "stats"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php",
+        "align": ["wide", "full"],
+        "blockVersion": 3,
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "anchor": true,
+        "spacing": {
+            "padding": true,
+            "margin": true,
+            "blockGap": true
+        }
+    }
+}
