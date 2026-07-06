@@ -2,7 +2,7 @@
 
 $heading      = get_field('heading')      ?: 'Vandaag solliciteren, morgen direct aan de slag';
 $highlight    = get_field('heading_highlight') ?: 'direct';
-$subheading   = get_field('subheading')   ?: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.';
+$subheading   = get_field('subheading')   ?: '';
 $functie_ph   = get_field('functie_placeholder')  ?: 'Functie of trefwoord';
 $locatie_ph   = get_field('locatie_placeholder')  ?: 'Locatie';
 $button_label = get_field('button_label') ?: 'Zoek banen';
@@ -22,7 +22,7 @@ $pad_style = '';
 if ($padding_top !== '' && $padding_top !== null)       $pad_style .= 'padding-top:' . (int) $padding_top . 'px;';
 if ($padding_bottom !== '' && $padding_bottom !== null) $pad_style .= 'padding-bottom:' . (int) $padding_bottom . 'px;';
 
-// Wrap the highlighted word(s) in the Playfair accent span (green italic).
+// Wrap the highlig7hted word(s) in the Playfair accent span (green italic).
 $heading_html = esc_html($heading);
 if ($highlight !== '' && ($pos = mb_stripos($heading, $highlight)) !== false) {
     $len   = mb_strlen($highlight);
