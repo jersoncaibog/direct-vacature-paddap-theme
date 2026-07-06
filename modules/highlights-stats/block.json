@@ -1,7 +1,7 @@
 {
     "name": "acf/highlights-stats-block",
     "title": "Highlights & Stats",
-    "description": "Facts & Figures: four cards with big numbers and alternating accent colours. Content is managed in Site Settings → Content Details Page.",
+    "description": "A row of stats — big green number with a label beneath — and a divider line.",
     "editorStyle": ["admin-foundation"],
     "category": "formatting",
     "icon": "chart-bar",
